@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #ff69b4;
+        }
+        .countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff1493;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>欢迎来到我的测试页面！</h1>
+    <p>当前日期和时间是：<span id="currentDate"></span></p >
+
+    <div class="countdown">
+        <p>距离下一个重要事件还有：</p >
+        <span id="countdownTimer"></span>
+    </div>
+
+    <script>
+        // 显示当前日期和时间
+        const currentDate = new Date();
+        document.getElementById('currentDate').innerText = currentDate.toLocaleString();
+
+        // 倒计时功能
+        const eventDate = new Date('2026-12-31T00:00:00'); // 设定目标日期
+        function updateCountdown() {
+            const now = new Date();
+            const timeDiff = eventDate - now;
+
+            if (timeDiff <= 0) {
+                document.getElementById('countdownTimer').innerText = '活动开始啦！';
+            } else {
+                const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+
+                document.getElementById('countdownTimer').innerText = `${days}天 ${hours}小时 ${minutes}分钟 ${seconds}秒`;
+            }
+        }
+
+        // 每秒更新倒计时
+        setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
